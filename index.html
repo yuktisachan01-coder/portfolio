@@ -773,4 +773,413 @@
 
         .education-top {
             display: flex;
-            justify-content: space-between;
+            justify-content: space-between;align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .education-top h3 { font-size: 20px; }
+        .education-badge {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), .08);
+            border: 1px solid rgba(var(--accent-rgb), .2);
+            padding: 5px 12px;
+            border-radius: 30px;
+        }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 12px; font-family: var(--mono); color: var(--muted); margin-bottom: 7px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 13px 16px; border-radius: 12px;
+            background: var(--bg); border: 1px solid var(--border); color: var(--text);
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); outline: none; }
+        footer { text-align: center; padding: 36px 16px; border-top: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 12px; }
+        @media (max-width: 850px) {
+            .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .profile-strip { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="scrollProgress"></div>
+    <div class="grid-background"></div>
+    <div class="ambient-glow"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">yukti<span>.dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <div class="theme-switcher">
+                    <button class="theme-dot" style="--dot:#00f5d4" aria-pressed="true" onclick="setAccent('#00f5d4','0, 245, 212',this)"></button>
+                    <button class="theme-dot" style="--dot:#ff2a85" aria-pressed="false" onclick="setAccent('#ff2a85','255, 42, 133',this)"></button>
+                    <button class="theme-dot" style="--dot:#a855f7" aria-pressed="false" onclick="setAccent('#a855f7','168, 85, 247',this)"></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="status-pill"><span class="status-dot"></span> BCA (2026–2029) · VSICS, Kanpur</div>
+                    <p class="hero-greeting">Hello World, I am</p>
+                    <h1>Yukti <span>Sachan.</span></h1>
+                    <p class="hero-role">Aspiring Software Developer &amp; Problem Solver</p>
+                    <p class="hero-description">First-year BCA student at Dr. Virendra Swarup Institute of Computer Studies (CSJMU) with foundational knowledge of programming and computer applications. Focused on building strong technical and communication skills to excel in the IT industry.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                        <a href="https://linkedin.com" target="_blank" class="btn btn-outline">LinkedIn</a>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub</a>
+                    </div>
+                    <p class="hero-location">📍 Kanpur, Uttar Pradesh, India</p>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="window-dot" style="background:#ff5f56"></span>
+                        <span class="window-dot" style="background:#ffbd2e"></span>
+                        <span class="window-dot" style="background:#27c93f"></span>
+                        <span class="terminal-title">yukti@vsics-bca:~</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-output" id="terminalOutput">
+                            <div class="terminal-line">Welcome to Yukti Sachan's Interactive Terminal! 🚀</div>
+                            <div class="terminal-line">Click any command chip below or type to explore:</div>
+                            <div class="terminal-line">Available: about, education, hackathon, certificates, goals, clear</div>
+                        </div>
+                        <div class="terminal-input-row">
+                            <span class="terminal-prompt">$</span>
+                            <input type="text" id="terminalInput" placeholder="Type command &amp; press Enter..." autocomplete="off">
+                            <button class="terminal-run" onclick="runInput()">Run</button>
+                        </div>
+                    </div>
+                    <div class="quick-commands">
+                        <button class="command-chip" onclick="execCmd('about')">about</button>
+                        <button class="command-chip" onclick="execCmd('education')">education</button>
+                        <button class="command-chip" onclick="execCmd('hackathon')">hackathon</button>
+                        <button class="command-chip" onclick="execCmd('certificates')">certificates</button>
+                        <button class="command-chip" onclick="execCmd('goals')">goals</button>
+                        <button class="command-chip" onclick="execCmd('clear')">clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="profile-strip">
+                <div class="profile-stat"><strong>89%</strong><span>10th UP Board (2024)</span></div>
+                <div class="profile-stat"><strong>74%</strong><span>12th UP Board (2026)</span></div>
+                <div class="profile-stat"><strong>BCA</strong><span>Sem 1 · VSICS CSJMU</span></div>
+                <div class="profile-stat"><strong>5+</strong><span>Certifications &amp; Hackathon</span></div>
+            </div>
+        </div>
+
+        <section id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">01 // Introduction</p>
+                    <h2>About Me</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="glass-card about-copy">
+                        <h3>Building Strong Foundations in Software Development</h3>
+                        <p>I am a BCA student at Dr. Virendra Swarup Institute of Computer Studies (VSICS), Kanpur, affiliated with CSJMU. I have foundational knowledge of C programming, Python basics, and computer applications. My goal is to continuously improve my technical and communication skills, learn modern technologies through practical work, and secure a software developer role in a reputed IT company.</p>
+                    </div>
+                    <div class="glass-card profile-code">
+                        <div><span class="code-key">const</span> yukti = {</div>
+                        <div class="code-indent"><span class="code-key">course:</span> <span class="code-string">"BCA (2026-2029)"</span>,</div>
+                        <div class="code-indent"><span class="code-key">college:</span> <span class="code-string">"VSICS, Kanpur"</span>,</div>
+                        <div class="code-indent"><span class="code-key">skills:</span> [<span class="code-string">"C"</span>, <span class="code-string">"Python"</span>, <span class="code-string">"HTML/CSS"</span>],</div>
+                        <div class="code-indent"><span class="code-key">goal:</span> <span class="code-string">"Software Developer"</span></div>
+                        <div>};</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">02 // Academic Journey</p>
+                    <h2>Education</h2>
+                </div>
+                <div class="education-timeline">
+                    <div class="glass-card education-item">
+                        <div class="education-top">
+                            <h3>Bachelor of Computer Applications (BCA)</h3>
+                            <span class="education-badge">2026 – 2029 · 1st Sem</span>
+                        </div>
+                        <p class="muted">Dr. Virendra Swarup Institute of Computer Studies (VSICS), Kanpur · Affiliated to CSJMU</p>
+                    </div>
+                    <div class="glass-card education-item">
+                        <div class="education-top">
+                            <h3>Intermediate (Class 12th — UP Board)</h3>
+                            <span class="education-badge">2026 · 74%</span>
+                        </div>
+                        <p class="muted">National Inter College · UP Board</p>
+                    </div>
+                    <div class="glass-card education-item">
+                        <div class="education-top">
+                            <h3>High School (Class 10th — UP Board)</h3><span class="education-badge">2024 · 89%</span>
+                        </div>
+                        <p class="muted">National Inter College · UP Board</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">03 // Tech Stack</p>
+                    <h2>Skills &amp; Competencies</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <div class="card-icon">{ }</div>
+                        <h3>Programming &amp; Logic</h3>
+                        <p class="muted">Structured programming fundamentals and algorithmic problem solving.</p>
+                        <div class="tags"><span class="tag">C Programming</span><span class="tag">Python Basics</span><span class="tag">Logic Building</span></div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">&lt;/&gt;</div>
+                        <h3>Web &amp; Developer Tools</h3>
+                        <p class="muted">Responsive web design and GitHub version control workflows.</p>
+                        <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Git &amp; GitHub</span><span class="tag">VS Code</span></div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">AI</div>
+                        <h3>Core &amp; Soft Skills</h3>
+                        <p class="muted">Computer applications, AI productivity tools, and professional communication.</p>
+                        <div class="tags"><span class="tag">Computer Fundamentals</span><span class="tag">AI Productivity</span><span class="tag">Communication</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">04 // Repositories &amp; Lab</p>
+                    <h2>Projects &amp; Academic Work</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <p class="eyebrow">Python Project</p>
+                        <h3>Python Calculator</h3>
+                        <p class="muted">Arithmetic calculator built in Python using functions and conditional logic.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Functions</span></div>
+                        <p style="margin-top:14px;"><a href="https://github.com" target="_blank" class="accent mono">View Code on GitHub →</a></p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">Problem Solving</p>
+                        <h3>Python Practice Programs</h3>
+                        <p class="muted">Collection of Python programs covering loops, strings, and algorithmic logic.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Practice</span></div>
+                        <p style="margin-top:14px;"><a href="https://github.com" target="_blank" class="accent mono">View Code on GitHub →</a></p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">C &amp; Sem 1 Lab</p>
+                        <h3>C Calculator &amp; Lab Assignments</h3>
+                        <p class="muted">Console calculator in C and practical coursework in C, Mathematics, and Fundamentals.</p>
+                        <div class="tags"><span class="tag">C Language</span><span class="tag">Maths</span></div>
+                        <p style="margin-top:14px;"><a href="https://github.com" target="_blank" class="accent mono">Explore GitHub →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="achievements">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">05 // Credentials</p>
+                    <h2>Hackathons &amp; Certifications</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <p class="eyebrow">Hackathon · Team Vision</p>
+                        <h3>SPECTRUM 2026 Innovation Hackathon</h3>
+                        <p class="muted">Participated at VSICS, Kanpur as part of Team Vision, collaborating on innovative problem-solving.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">IBM SkillsBuild</p>
+                        <h3>Cybersecurity &amp; AI Productivity</h3>
+                        <p class="muted">Completed IBM SkillsBuild programs in Cybersecurity fundamentals and Digital Productivity with AI.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">Certifications</p>
+                        <h3>DCAA, Digital Marketing &amp; Communication</h3>
+                        <p class="muted">Certified in DCAA Computer Course, Digital Marketing, and Professional Communication Skills.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">06 // Connect</p>
+                    <h2>Get In Touch</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="glass-card">
+                        <h3>Contact Information</h3>
+                        <p class="muted" style="margin:12px 0 18px;">Open to learning opportunities, student collaborations, hackathons, and tech projects.</p>
+                        <p style="margin-bottom:10px;"><strong>Email:</strong> <a href="mailto:yuktisachan01@gmail.com" class="accent">yuktisachan01@gmail.com</a></p>
+                        <p style="margin-bottom:10px;"><strong>Location:</strong> Kanpur, Uttar Pradesh, India</p>
+                        <p style="margin-bottom:10px;"><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" class="accent">yukti-sachan-296364404</a></p>
+                        <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="accent">yuktisachan01-coder</a></p>
+                    </div>
+                    <div class="glass-card">
+                        <form action="https://formsubmit.co" method="POST">
+                            <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Enter your name" required></div>
+                            <div class="form-group"><label>Your Email</label><input type="email" name="email" placeholder="Enter your email" required></div>
+                            <div class="form-group"><label>Message</label><textarea name="message" rows="4" placeholder="Write a message..." required></textarea></div>
+                            <button type="submit" class="btn btn-primary">Send Message 🚀</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 Yukti Sachan · BCA (2026–2029) · VSICS, Kanpur</footer>
+
+    <script>
+        function setAccent(hex, rgb, btn) {
+            document.documentElement.style.setProperty('--accent', hex);
+            document.documentElement.style.setProperty('--accent-rgb', rgb);
+            document.querySelectorAll('.theme-dot').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            if (btn) btn.setAttribute('aria-pressed', 'true');
+        }
+        const out = document.getElementById('terminalOutput');
+        const inp = document.getElementById('terminalInput');
+        const cmds = {
+            about: "Yukti Sachan | BCA 1st Year Student at VSICS, Kanpur (CSJMU) | Aspiring Software Developer.",
+            education: "BCA (2026-2029) at VSICS Kanpur | 12th UP Board: 74% (2026) | 10th UP Board: 89% (2024).",
+            hackathon: "Participated in SPECTRUM 2026 Innovation Hackathon at VSICS Kanpur with Team Vision.",
+            certificates: "IBM SkillsBuild (Cybersecurity & AI Productivity), DCAA Course, Digital Marketing, Communication Skills.",
+            goals: "Goal: Improve technical & communication skills and secure a Software Developer job in a reputed IT company."
+        };
+        function execCmd(c) {
+            const k = c.trim().toLowerCase();
+            if (!k) return;
+            if (k === 'clear') { out.innerHTML = '<div class="terminal-line">Terminal cleared. Commands: about, education, hackathon, certificates, goals</div>'; return; }
+            out.innerHTML += '<div class="terminal-line command">$ ' + k + '</div>';
+            out.innerHTML += '<div class="terminal-line">' + (cmds[k] || "Unknown command. Try: about, education, hackathon, certificates, goals, clear") + '</div>';
+            out.scrollTop = out.scrollHeight;
+        }
+        function runInput() { execCmd(inp.value); inp.value = ''; }
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') runInput(); });
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            document.getElementById('scrollProgress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+        });
+    </script>
+</body>
+</html><section id="achievements">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">05 // Credentials</p>
+                    <h2>Hackathons &amp; Certifications</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <p class="eyebrow">Hackathon · Team Vision</p>
+                        <h3>SPECTRUM 2026 Innovation Hackathon</h3>
+                        <p class="muted">Participated at VSICS, Kanpur as part of Team Vision, collaborating on innovative problem-solving.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">IBM SkillsBuild</p>
+                        <h3>Cybersecurity &amp; AI Productivity</h3>
+                        <p class="muted">Completed IBM SkillsBuild programs in Cybersecurity fundamentals and Digital Productivity with AI.</p>
+                    </div>
+                    <div class="glass-card">
+                        <p class="eyebrow">Certifications</p>
+                        <h3>DCAA, Digital Marketing &amp; Communication</h3>
+                        <p class="muted">Certified in DCAA Computer Course, Digital Marketing, and Professional Communication Skills.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">06 // Connect</p>
+                    <h2>Get In Touch</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="glass-card">
+                        <h3>Contact Information</h3>
+                        <p class="muted" style="margin:12px 0 18px;">Open to learning opportunities, student collaborations, hackathons, and tech projects.</p>
+                        <p style="margin-bottom:10px;"><strong>Email:</strong> <a href="mailto:yuktisachan01@gmail.com" class="accent">yuktisachan01@gmail.com</a></p>
+                        <p style="margin-bottom:10px;"><strong>Location:</strong> Kanpur, Uttar Pradesh, India</p>
+                        <p style="margin-bottom:10px;"><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank" class="accent">yukti-sachan-296364404</a></p>
+                        <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank" class="accent">yuktisachan01-coder</a></p>
+                    </div>
+                    <div class="glass-card">
+                        <form action="https://formsubmit.co" method="POST">
+                            <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Enter your name" required></div>
+                            <div class="form-group"><label>Your Email</label><input type="email" name="email" placeholder="Enter your email" required></div>
+                            <div class="form-group"><label>Message</label><textarea name="message" rows="4" placeholder="Write a message..." required></textarea></div>
+                            <button type="submit" class="btn btn-primary">Send Message 🚀</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 Yukti Sachan · BCA (2026–2029) · VSICS, Kanpur</footer>
+
+    <script>
+        function setAccent(hex, rgb, btn) {
+            document.documentElement.style.setProperty('--accent', hex);
+            document.documentElement.style.setProperty('--accent-rgb', rgb);
+            document.querySelectorAll('.theme-dot').forEach(b => b.setAttribute('aria-pressed', 'false'));
+            if (btn) btn.setAttribute('aria-pressed', 'true');
+        }
+        const out = document.getElementById('terminalOutput');
+        const inp = document.getElementById('terminalInput');
+        const cmds = {
+            about: "Yukti Sachan | BCA 1st Year Student at VSICS, Kanpur (CSJMU) | Aspiring Software Developer.",
+            education: "BCA (2026-2029) at VSICS Kanpur | 12th UP Board: 74% (2026) | 10th UP Board: 89% (2024).",
+            hackathon: "Participated in SPECTRUM 2026 Innovation Hackathon at VSICS Kanpur with Team Vision.",
+            certificates: "IBM SkillsBuild (Cybersecurity & AI Productivity), DCAA Course, Digital Marketing, Communication Skills.",
+            goals: "Goal: Improve technical & communication skills and secure a Software Developer job in a reputed IT company."
+        };
+        function execCmd(c) {
+            const k = c.trim().toLowerCase();
+            if (!k) return;
+            if (k === 'clear') { out.innerHTML = '<div class="terminal-line">Terminal cleared. Commands: about, education, hackathon, certificates, goals</div>'; return; }
+            out.innerHTML += '<div class="terminal-line command">$ ' + k + '</div>';
+            out.innerHTML += '<div class="terminal-line">' + (cmds[k] || "Unknown command. Try: about, education, hackathon, certificates, goals, clear") + '</div>';
+            out.scrollTop = out.scrollHeight;
+        }
+        function runInput() { execCmd(inp.value); inp.value = ''; }
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') runInput(); });
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            document.getElementById('scrollProgress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+        });
+    </script>
+</body>
+</html>
+                            
+            
+            
